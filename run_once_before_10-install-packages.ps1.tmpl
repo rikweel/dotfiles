@@ -1,0 +1,11 @@
+$ErrorActionPreference = "Stop"
+
+if ("{{ .chezmoi.os }}" -ne "windows") {
+  exit 0
+}
+
+$alacrittyDir = Join-Path $env:LOCALAPPDATA "Programs\alacritty"
+New-Item -ItemType Directory -Path $alacrittyDir -Force | Out-Null
+
+Write-Host "Install portable alacritty.exe manually if not already present in $alacrittyDir"
+Write-Host "Install chezmoi.exe similarly if you want native Windows apply support"

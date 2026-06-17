@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -eu
+
+if [ "{{ .chezmoi.os }}" != "linux" ] && [ "{{ .chezmoi.os }}" != "darwin" ]; then
+  exit 0
+fi
+
+if [ "{{ .chezmoi.os }}" = "linux" ]; then
+  sudo apt update
+  sudo apt install -y zsh tmux git curl unzip ripgrep fzf
+fi
+
+if [ "{{ .chezmoi.os }}" = "darwin" ]; then
+  if command -v brew >/dev/null 2>&1; then
+    brew bundle --file="$HOME/.Brewfile"
+  fi
+fi

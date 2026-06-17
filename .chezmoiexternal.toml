@@ -1,0 +1,4 @@
+["{{ .notes_path | replace \"~\" .homeDir }}"]
+    type = "git-repo"
+    url = "{{ .notes_repo }}"
+    refreshPeriod = "168h"

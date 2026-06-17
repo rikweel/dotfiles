@@ -1,0 +1,16 @@
+[notebook]
+dir = "{{ .notes_path }}"
+
+[note]
+language = "en"
+filename = "{{ `{{format-date now \"20060102150405\"}}-{{slug title}}` }}"
+extension = "md"
+template = "default.md"
+
+[format.markdown]
+hashtags = true
+colon-tags = true
+multiword-tags = true
+
+[tool]
+editor = "nvim"

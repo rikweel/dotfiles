@@ -1,0 +1,15 @@
+tap "homebrew/cask-fonts"
+
+brew "chezmoi"
+brew "git"
+brew "fzf"
+brew "mise"
+brew "neovim"
+brew "ripgrep"
+brew "tmux"
+brew "zk"
+brew "zoxide"
+brew "zsh"
+
+cask "alacritty"
+cask "font-jetbrains-mono-nerd-font"

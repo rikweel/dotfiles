@@ -1,0 +1,7 @@
+[data]
+    email = "rikweel@users.noreply.github.com"
+    name = "Rik Weel"
+    notes_repo = "git@github.com:rikweel/obsidian-notes.git"
+    notes_path = "~/notes"
+    wsl_distro = "Ubuntu"
+    is_wsl = {{ and (eq .chezmoi.os "linux") (contains "microsoft" (.chezmoi.kernel.osrelease | lower)) }}

@@ -1,0 +1,16 @@
+{{- if eq .chezmoi.os "windows" }}
+.zshenv
+.zshrc
+.gitconfig
+.config/zsh
+.config/tmux
+.config/zk
+.config/nvim
+.config/alacritty
+{{- end }}
+{{- if .is_wsl }}
+.config/alacritty
+{{- end }}
+{{- if ne .chezmoi.os "windows" }}
+AppData/
+{{- end }}

@@ -1,0 +1,29 @@
+export ZSH="$HOME/.oh-my-zsh"
+export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
+
+ZSH_THEME="robbyrussell"
+plugins=(git)
+
+source "$ZSH/oh-my-zsh.sh"
+
+for config in "$HOME/.config/zsh"/*.zsh; do
+  [ -r "$config" ] && source "$config"
+done
+
+if [ -d "$HOME/.config/zsh/local" ]; then
+  for config in "$HOME/.config/zsh/local"/*.zsh; do
+    [ -r "$config" ] && source "$config"
+  done
+fi
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+
+fpath+=${ZDOTDIR:-~}/.zsh_functions
+
+if [ -x "$HOME/.local/bin/mise" ]; then
+  eval "$("$HOME/.local/bin/mise" activate zsh)"
+fi
+
+export PATH="$HOME/.opencode/bin:$PATH"
