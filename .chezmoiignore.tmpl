@@ -7,10 +7,12 @@
 .config/zk
 .config/nvim
 .config/alacritty
+10-install-packages.sh
 {{- end }}
 {{- if .is_wsl }}
 .config/alacritty
 {{- end }}
 {{- if ne .chezmoi.os "windows" }}
 AppData/
+windows-install-packages.ps1
 {{- end }}
