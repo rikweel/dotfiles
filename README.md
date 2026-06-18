@@ -57,7 +57,8 @@ If `chezmoi.exe` is not installed yet, the manual minimum is to copy the rendere
 ## Notes
 
 - Notes live in a separate repository.
-- `chezmoi` clones `git@github.com:rikweel/obsidian-notes.git` into `~/notes`.
+- On WSL2 and macOS, `chezmoi` clones `git@github.com:rikweel/obsidian-notes.git` into `~/notes`.
+- Windows skips notes cloning because it is treated as a thin host layer.
 - `zk` is configured to use that location.
 - If you prefer HTTPS over SSH for cloning, change `notes_repo` in `.chezmoi.toml.tmpl`.
 
@@ -68,3 +69,10 @@ If `chezmoi.exe` is not installed yet, the manual minimum is to copy the rendere
 - multiplexer: `tmux`
 - editor: `neovim`
 - notes: `zk` + Obsidian repo
+
+## TODO
+
+- Add `oh-my-zsh` bootstrap for clean machines.
+- Improve Linux and macOS package bootstrap.
+- Add `zk` installation to Linux bootstrap.
+- Automate or better document font installation on Windows.

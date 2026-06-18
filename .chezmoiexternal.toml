@@ -1,4 +1,6 @@
+{{- if ne .chezmoi.os "windows" }}
 ["notes"]
     type = "git-repo"
     url = "{{ .notes_repo }}"
     refreshPeriod = "168h"
+{{- end }}
